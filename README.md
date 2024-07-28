@@ -9,7 +9,7 @@ File: mainscreen.html
 
 - Line #: 14, 19
 - Change: title and h1 changed to "Travo's Coffee House"
-- Line #: 30-37, 75-82
+- Line #: 25-32, 64-71
 - Change: created unordered lists to display parts and products
 
 ### D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.

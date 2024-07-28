@@ -22,14 +22,6 @@
     <h1 class="text-center">Travo's Coffee House</h1>
     <hr>
     <h2>Parts</h2>
-    <form th:action="@{/mainscreen}">
-        Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
-        &nbsp;
-        <input type="submit" value="Search" />
-        &nbsp;
-        <input type="button" value="Clear" id="btnClearPart" onclick="clearSearch()" />
-    </form>
-    <br><br>
     <h3>Core Parts</h3>
     <ul>
         <li>Robusta Coffee Beans</li>
@@ -38,6 +30,14 @@
         <li>Swiss Chocolate Sauce</li>
         <li>Vanilla Ice Cream</li>
     </ul>
+    <form th:action="@{/mainscreen}">
+        Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
+        &nbsp;
+        <input type="submit" value="Search" />
+        &nbsp;
+        <input type="button" value="Clear" id="btnClearPart" onclick="clearSearch()" />
+    </form>
+    <br><br>
     <a th:href="@{/showFormAddInPart}" class="btn btn-primary btn-sm mb-3">Add Inhouse Part</a>
     <a th:href="@{/showFormAddOutPart}" class="btn btn-primary btn-sm mb-3">Add Outsourced Part</a>
     <table class="table table-bordered table-striped">
@@ -61,7 +61,14 @@
         </tr>
         </tbody>
     </table>
-    <h2>Products</h2>
+    <h2>Products</h2><h3>Core Products</h3>
+    <ul>
+        <li>Doppio</li>
+        <li>Latte</li>
+        <li>Mocha</li>
+        <li>Affogato</li>
+        <li>Espressoda</li>
+    </ul>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="productkeyword" id="productkeyword" size="50" th:value="${productkeyword}" required />
         &nbsp;
@@ -75,14 +82,6 @@
         }
     </script>
     <br><br>
-    <h3>Core Products</h3>
-    <ul>
-        <li>Doppio</li>
-        <li>Latte</li>
-        <li>Mocha</li>
-        <li>Affogato</li>
-        <li>Espressoda</li>
-    </ul>
     <a th:href="@{/showFormAddProduct}" class="btn btn-primary btn-sm mb-3">Add Product</a>
     <table class="table table-bordered table-striped">
         <thead class="thead-dark">
