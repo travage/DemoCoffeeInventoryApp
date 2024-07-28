@@ -5,6 +5,13 @@ Each note should include the prompt, file name, line number, and change.
 
 ### C.  Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.
 
+File: mainscreen.html
+
+- Line #: 14, 19
+- Change: title and h1 changed to "Travo's Coffee House"
+- Line #: 30-37, 75-82
+- Change: created unordered lists to display parts and products
+
 ### D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
 
 ### E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
