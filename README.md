@@ -7,12 +7,33 @@ Each note should include the prompt, file name, line number, and change.
 
 File: mainscreen.html
 
-- Line #: 14, 19
+- Line #: 17, 32
 - Change: title and h1 changed to "Travo's Coffee House"
-- Line #: 25-32, 64-71
+- Line #: 35-42, 75-82
 - Change: created unordered lists to display parts and products
 
 ### D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
+
+File: about.html
+
+- Line #: 21-30
+- Change: Added navigation bar that includes a link to return to the homepage
+- Line #: 31-40
+- Change: Added h1, photo, and paragraphs describing the business
+
+File: AboutController.java
+
+- Line #: 3-4
+- Change: Imported Spring dependencies needed for Controller and GetMapping
+- Line #: 6-7
+- Change: Established Controller class for the About page
+- Line #: 9-12
+- Change: Added GetMapping method to return about.html to user when navigated to
+
+File: mainscreen.html
+
+- Line #: 22-31
+- Change: Added navigation bar that includes a link to the About page
 
 ### E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 

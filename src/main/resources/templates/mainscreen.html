@@ -19,6 +19,16 @@
 <body>
 
 <div class="container">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" aria-current="page" th:href="@{/mainscreen}">Home</a>
+                    <a class="nav-link" th:href="@{/about}">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
     <h1 class="text-center">Travo's Coffee House</h1>
     <hr>
     <h2>Parts</h2>
@@ -61,7 +71,8 @@
         </tr>
         </tbody>
     </table>
-    <h2>Products</h2><h3>Core Products</h3>
+    <h2>Products</h2>
+    <h3>Core Products</h3>
     <ul>
         <li>Doppio</li>
         <li>Latte</li>
