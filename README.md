@@ -37,6 +37,11 @@ File: mainscreen.html
 
 ### E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 
+File: BootStrapData.java
+
+- Line #: 46-96
+- Change: First, I create an if statement to make sure that the part and product repositories were empty before adding in the sample inventory. Then I created 3 out-sourced part objects and 2 in-house part objects using the setters of the Part, OutsourcedPart, and InhousePart classes. After creating each part object, I added them to either to the outsourcedPartRepository or inhoursePartRepository using the .save() method. Finally, I created 5 products using the Product class constructor and added them to the productRepository using the .save() method
+
 ### F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
  - The “Buy Now” button must be next to the buttons that update and delete products.
 - The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
