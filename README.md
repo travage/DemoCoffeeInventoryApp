@@ -40,13 +40,31 @@ File: mainscreen.html
 File: BootStrapData.java
 
 - Line #: 46-96
-- Change: First, I create an if statement to make sure that the part and product repositories were empty before adding in the sample inventory. Then I created 3 out-sourced part objects and 2 in-house part objects using the setters of the Part, OutsourcedPart, and InhousePart classes. After creating each part object, I added them to either to the outsourcedPartRepository or inhoursePartRepository using the .save() method. Finally, I created 5 products using the Product class constructor and added them to the productRepository using the .save() method
+- Change: First, I created an if statement to make sure that the part and product repositories were empty before adding in the sample inventory. Then I created 3 out-sourced part objects and 2 in-house part objects using the setters of the Part, OutsourcedPart, and InhousePart classes. After creating each part object, I added them to either to the outsourcedPartRepository or inhoursePartRepository using the .save() method. Finally, I created 5 products using the Product class constructor and added them to the productRepository using the .save() method
 
 ### F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
  - The “Buy Now” button must be next to the buttons that update and delete products.
 - The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
 - Display a message that indicates the success or failure of a purchase.
 
+File: mainscreen.html
+
+- Line #: 114 - 115
+- Change: Added "Buy Now" button that passes the product ID to "/buyproduct". Also added in pop-up to confirm purchase, similar to the "Delete" button.
+
+File: BuyNowController.java
+
+- Line #: 1 - 32
+- Change: Created a controller for the "Buy Now" button. First, I created an instance of ApplicationContext called "context". Then I created the buyNow method, which is mapped to "/buyproduct" and takes the product ID as a parameter. "context" retrieves a ProductService bean from the Spring container. ProductServiceImpl is the implementation of the ProductService interface. The .findById() method of ProductService then uses the product ID to find the product that is being purchased, which is assigned to an instance of Product called "product". The .getInv() method of Product is then used to assign the inventory of the product to the int "quantity". If "quantity" is more than 0, the .setInv() method is used to subtract 1 from the inventory, with the product then being saved using the .save() method of "productService" and the string "buynowcomplete" being returned. If the quantity is not above 0, the string "buynowfail" is returned.
+
+File: buynowcomplete.html
+
+- Line #: 1 - 25
+- Change: Created this template for successful purchases. The BuyNowController will return this page if the purchase was completed, with the page simply stating that the purchase has gone through. A link back to the homepage was also added.
+
+File: buynowfail.html
+- Line#: 1 - 25
+- Change: Created this template for failed purchases, i.e. if the product is out of inventory. The BuyNowController will return this page if the inventory of the product is =< 0, with the page simply stating that the product is out of stock. A link back to the homepage was also added.
 
 ### G.  Modify the parts to track maximum and minimum inventory by doing the following:
 - Add additional fields to the part entity for maximum and minimum inventory.

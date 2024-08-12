@@ -96,13 +96,10 @@ public class BootStrapData implements CommandLineRunner {
             productRepository.save(Espressoda);
         }
 
-//        OutsourcedPart o= new OutsourcedPart();
-//        o.setCompanyName("Western Governors University");
-//        o.setName("out test");
-//        o.setInv(5);
-//        o.setPrice(20.0);
-//        o.setId(100L);
-//        outsourcedPartRepository.save(o);
+//        partRepository.deleteAll();
+//        productRepository.deleteAll();
+
+
 //        OutsourcedPart thePart=null;
 //        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
 //        for(OutsourcedPart part:outsourcedParts){
