@@ -50,6 +50,8 @@ public class BootStrapData implements CommandLineRunner {
             coffeeBeans.setInv(500);
             coffeeBeans.setPrice(3.00);
             coffeeBeans.setId(100L);
+            coffeeBeans.setMinInv(250);
+            coffeeBeans.setMaxInv(750);
             outsourcedPartRepository.save(coffeeBeans);
 
             InhousePart milk = new InhousePart();
@@ -58,6 +60,8 @@ public class BootStrapData implements CommandLineRunner {
             milk.setInv(300);
             milk.setPrice(1.00);
             milk.setId(101L);
+            milk.setMinInv(200);
+            milk.setMaxInv(400);
             inhousePartRepository.save(milk);
 
             OutsourcedPart sodaWater = new OutsourcedPart();
@@ -66,6 +70,8 @@ public class BootStrapData implements CommandLineRunner {
             sodaWater.setInv(50);
             sodaWater.setPrice(0.50);
             sodaWater.setId(102L);
+            sodaWater.setMinInv(10);
+            sodaWater.setMaxInv(100);
             outsourcedPartRepository.save(sodaWater);
 
             OutsourcedPart swissChoc = new OutsourcedPart();
@@ -74,6 +80,8 @@ public class BootStrapData implements CommandLineRunner {
             swissChoc.setInv(200);
             swissChoc.setPrice(1.00);
             swissChoc.setId(103L);
+            swissChoc.setMinInv(100);
+            swissChoc.setMaxInv(300);
             outsourcedPartRepository.save(swissChoc);
 
             InhousePart iceCream = new InhousePart();
@@ -82,6 +90,8 @@ public class BootStrapData implements CommandLineRunner {
             iceCream.setInv(150);
             iceCream.setPrice(1.50);
             iceCream.setId(104L);
+            iceCream.setMinInv(50);
+            iceCream.setMaxInv(200);
             inhousePartRepository.save(iceCream);
 
             Product espresso = new Product(1, "Espresso Shot", 3.50, 75);

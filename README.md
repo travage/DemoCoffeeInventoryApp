@@ -73,6 +73,39 @@ File: buynowfail.html
 - Rename the file the persistent storage is saved to.
 - Modify the code to enforce that the inventory is between or at the minimum and maximum value.
 
+File: Part.java
+- Line #: 32 - 35
+- Change: Added minInv and maxInv fields and set up the @Min annotations so that the fields can only be set to positive values.
+- Line #: 58 - 65
+- Change: Created new constructor that includes assigning the minInv and maxInv fields
+- Line #: 99 - 105
+- Change: Created getters and setters for the new minInv and maxInv fields
+- Line #: 133 - 136
+- Change: Utilizing the @AssertTrue annotation for automatic validation, I created the isInvValid method which returns true if inv is between or equal to minInv and/or maxInv, or false if inv falls outside those two values. Returning false will display the error message and stop any form from being submitted.
+
+File: BootStrapData.java
+- Line #: 53 - 54, 63 - 64, 73 - 74, 83 - 84, 93 - 94
+- Change: Set the minInv and maxInv fields for each part using the setters
+
+File: mainscreen.html
+- Line #: 59 - 60, 69 - 70
+- Change: Added columns to display the minimum inventory (minInv) and maximum inventory (maxInv) for each part in the table
+
+File: InhousePartForm.html
+- Line #: 25
+- Change: Added hidden \<p> tag that will display the assigned error message if the inventory that is submitted is not between / equal to minInv and / or maxInv (validated by the isInvValid method; stops form from being submitted if this error occurs)
+- Line #: 29 - 30, 32 - 33
+- Change: Added form fields where the minimum inventory and maximum inventory level can be set; also added a hidden \<p> tag that will display error message if entered minimum or maximum is a negative value (validated by @Min annotation)
+
+File: OutsourcedPartForm.html
+- Line #: 26
+- Change: Same as InhousePartForm.html: Added hidden \<p> tag that will display the assigned error message if the inventory that is submitted is not between / equal to minInv and / or maxInv (validated by the isInvValid method; stops form from being submitted if this error occurs)
+- Line #: 30 - 31, 33 - 34
+- Change: Same as InhousePartForm.html: Added form fields where the minimum inventory and maximum inventory level can be set; also added a hidden \<p> tag that will display error message if entered minimum or maximum is a negative value (validated by @Min annotation)
+
+File: application.properties
+- Line #: 6
+- Change: Adjusted property to match the new name of the database file (renamed to coffeeshop.mv.db)
 
 ### H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
 - Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.

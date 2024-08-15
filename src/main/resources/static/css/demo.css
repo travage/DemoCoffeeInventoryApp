@@ -2,3 +2,8 @@ body {
     background-color: #f2c87c;
 }
 
+.form-error {
+    color: red;
+    font-weight: bold;
+}
+
