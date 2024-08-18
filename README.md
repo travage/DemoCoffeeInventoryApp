@@ -135,6 +135,10 @@ File: lowpartserror.html
 
 ### I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
 
+File: PartTest.java
+- Line #: 160 - 176
+- Change: Added two unit tests, setMinimum and setMaximum. Tests the minInv and maxInv fields.
+
 
 ### J.  Remove the class files for any unused validators in order to clean your code.
 
