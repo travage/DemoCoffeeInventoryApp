@@ -98,13 +98,13 @@ public class AddProductController {
         theModel.addAttribute("parts", partService.findAll());
         ProductService repo = context.getBean(ProductServiceImpl.class);
         Product theProduct = repo.findById(theId);
-        product1=theProduct;
+        product1 = theProduct;
     //    this.product=product;
         //set the employ as a model attibute to prepopulate the form
         theModel.addAttribute("product", theProduct);
         theModel.addAttribute("assparts",theProduct.getParts());
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
+        List<Part> availParts = new ArrayList<>();
+        for(Part p: partService.findAll()) {
             if(!theProduct.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);
@@ -136,25 +136,29 @@ public class AddProductController {
     public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel){
     //    theModel.addAttribute("product", product);
     //    Product product1=new Product();
-        if (product1.getName()==null) {
+        if (product1.getName() == null) {
             return "saveproductscreen";
+        } else if (product1.getInv() > partService.findById(theID).getInv()) {
+            return "lowpartserror";
+        } else {
+            product1.getParts().add(partService.findById(theID));
+            partService.findById(theID).getProducts().add(product1);
+            ProductService productService = context.getBean(ProductServiceImpl.class);
+            productService.save(product1);
+            partService.save(partService.findById(theID));
+            theModel.addAttribute("product", product1);
+            theModel.addAttribute("assparts",product1.getParts());
+            List<Part>availParts=new ArrayList<>();
+            for(Part p: partService.findAll()){
+                if(!product1.getParts().contains(p))availParts.add(p);
+            }
+
+            theModel.addAttribute("availparts",availParts);
+            return "productForm";
         }
-        else{
-        product1.getParts().add(partService.findById(theID));
-        partService.findById(theID).getProducts().add(product1);
-        ProductService productService = context.getBean(ProductServiceImpl.class);
-        productService.save(product1);
-        partService.save(partService.findById(theID));
-        theModel.addAttribute("product", product1);
-        theModel.addAttribute("assparts",product1.getParts());
-        List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
-            if(!product1.getParts().contains(p))availParts.add(p);
-        }
-        theModel.addAttribute("availparts",availParts);
-        return "productForm";}
  //        return "confirmationassocpart";
     }
+
     @GetMapping("/removepart")
     public String removePart(@RequestParam("partID") int theID, Model theModel){
         theModel.addAttribute("product", product);

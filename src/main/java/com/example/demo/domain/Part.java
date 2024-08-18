@@ -134,6 +134,16 @@ public abstract class Part implements Serializable {
     public boolean isInvValid() {
         return inv >= minInv && inv <= maxInv;
     }
+
+    @AssertTrue(message = "Low Inventory: Number of parts is below minimum level")
+    public boolean isLowInv() {
+        return inv >= minInv;
+    }
+
+    @AssertTrue(message = "Error: Inventory number is greater than the maximum level")
+    public boolean isHighInv() {
+        return inv <= maxInv;
+    }
 }
 
 

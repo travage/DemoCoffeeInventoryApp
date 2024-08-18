@@ -24,6 +24,8 @@
         <p>Inventory <input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
         <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}" class="form-error">Inventory Error</p>
         <p th:if="${#fields.hasErrors('invValid')}" th:errors="*{invValid}" class="form-error">Min/Max Inventory Error</p>
+        <p th:if="${#fields.hasErrors('highInv')}" th:errors="*{highInv}" class="form-error">Over Max Error</p>
+        <p th:if="${#fields.hasErrors('lowInv')}" th:errors="*{lowInv}" class="form-error">Below Min Error</p>
 
         <p>Company Name <input type="text" th:field="*{companyName}" placeholder="Company Name" class="form-control mb-4 col-4"/></p>
 
@@ -35,6 +37,6 @@
 
         <p><input type="submit" value="Submit" /></p>
     </form>
-    <a href="http://localhost:8080/">Link to Main Screen</a>
+    <a href="/mainscreen">Link to Main Screen</a>
 </body>
 </html>

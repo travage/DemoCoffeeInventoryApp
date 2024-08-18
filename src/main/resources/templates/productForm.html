@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Part Form</title>
 
+    <link rel="stylesheet" th:href="@{/css/demo.css}">
+
 <!--    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />-->
 </head>
 <body>
@@ -21,11 +23,11 @@
 
     <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
 
-    <p>
+
     <div th:if="${#fields.hasAnyErrors()}">
     <ul><li th:each="err: ${#fields.allErrors()}" th:text="${err}"></li></ul>
     </div>
-    </p>
+
     <p><input type="submit" value="Submit" /></p>
 </form>
 
@@ -71,7 +73,6 @@
         </tbody>
     </table>
 
-<!--<footer><a href="http://localhost:8080/">Link-->
-<!--    to Main Screen</a></footer>-->
+<a href="/mainscreen">Link to Main Screen</a>
 </body>
 </html>

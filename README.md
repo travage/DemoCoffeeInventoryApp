@@ -112,6 +112,26 @@ File: application.properties
 - Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
 - Display error messages when adding and updating parts if the inventory is greater than the maximum.
 
+File: Part.java
+- Line #: 138 - 146
+- Change: Added two more @AssertTrue validation methods: isLowInv and isHighInv. These methods check if the inventory is below the minimum or above the maximum, which returns false and displays an error message.
+
+File: InHousePartForm.html
+- Line #: 26 -27
+- Change: Added hidden \<p> tags that will display the error message if the inventory is above the maximum or below the minimum.
+
+File: OutsourcedPartForm.html
+- Line #: 27 - 28
+- Change: Also added hidden \<p> tags that will display the error message if the inventory is above the maximum or below the minimum.
+
+File: AddProductController.java
+- Line #: 141 - 142
+- Change: Added else if statement to check if the inventory of the product is above the inventory of the part that is being associated. If so, the lowpartserror.html page is returned.
+
+File: lowpartserror.html
+- Line #: 1 - 16
+- Change: Created HTML template to display error message if the inventory of a product is above the inventory of the part being associated.
+
 
 ### I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
 
