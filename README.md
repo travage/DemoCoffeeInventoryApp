@@ -142,3 +142,6 @@ File: PartTest.java
 
 ### J.  Remove the class files for any unused validators in order to clean your code.
 
+File: DeletePartValidator.java
+- Line #: N/A
+- Change: Deleted the class since no usages were listed in IntelliJ
