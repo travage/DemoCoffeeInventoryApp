@@ -9,37 +9,37 @@ File: mainscreen.html
 
 - Line #: 17, 32
 - Change: title and h1 changed to "Travo's Coffee House"
-- Line #: 35-42, 75-82
+- Line #: 35 - 42, 79 - 86
 - Change: created unordered lists to display parts and products
 
 ### D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
 
 File: about.html
 
-- Line #: 21-30
+- Line #: 21 - 30
 - Change: Added navigation bar that includes a link to return to the homepage
-- Line #: 31-40
+- Line #: 31 - 40
 - Change: Added h1, photo, and paragraphs describing the business
 
 File: AboutController.java
 
-- Line #: 3-4
+- Line #: 3 - 4
 - Change: Imported Spring dependencies needed for Controller and GetMapping
-- Line #: 6-7
+- Line #: 6 - 7
 - Change: Established Controller class for the About page
-- Line #: 9-12
+- Line #: 9 - 12
 - Change: Added GetMapping method to return about.html to user when navigated to
 
 File: mainscreen.html
 
-- Line #: 22-31
+- Line #: 22 - 31
 - Change: Added navigation bar that includes a link to the About page
 
 ### E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 
 File: BootStrapData.java
 
-- Line #: 46-96
+- Line #: 41 - 102
 - Change: First, I created an if statement to make sure that the part and product repositories were empty before adding in the sample inventory. Then I created 3 out-sourced part objects and 2 in-house part objects using the setters of the Part, OutsourcedPart, and InhousePart classes. After creating each part object, I added them to either to the outsourcedPartRepository or inhoursePartRepository using the .save() method. Finally, I created 5 products using the Product class constructor and added them to the productRepository using the .save() method
 
 ### F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
@@ -49,7 +49,7 @@ File: BootStrapData.java
 
 File: mainscreen.html
 
-- Line #: 114 - 115
+- Line #: 118 - 119
 - Change: Added "Buy Now" button that passes the product ID to "/buyproduct". Also added in pop-up to confirm purchase, similar to the "Delete" button.
 
 File: BuyNowController.java
@@ -81,10 +81,10 @@ File: Part.java
 - Line #: 99 - 105
 - Change: Created getters and setters for the new minInv and maxInv fields
 - Line #: 133 - 136
-- Change: Utilizing the @AssertTrue annotation for automatic validation, I created the isInvValid method which returns true if inv is between or equal to minInv and/or maxInv, or false if inv falls outside those two values. Returning false will display the error message and stop any form from being submitted.
+- Change: Utilizing the @AssertTrue annotation for automatic validation, I created the isInvValid method which returns true if inv is between or equal to minInv and/or maxInv, or false if inv falls outside those two values. Returning false will display the error message and stop the form from being submitted.
 
 File: BootStrapData.java
-- Line #: 53 - 54, 63 - 64, 73 - 74, 83 - 84, 93 - 94
+- Line #: 48 - 49, 58 - 59, 68 - 69, 78 - 79, 88 - 89
 - Change: Set the minInv and maxInv fields for each part using the setters
 
 File: mainscreen.html
@@ -94,13 +94,13 @@ File: mainscreen.html
 File: InhousePartForm.html
 - Line #: 25
 - Change: Added hidden \<p> tag that will display the assigned error message if the inventory that is submitted is not between / equal to minInv and / or maxInv (validated by the isInvValid method; stops form from being submitted if this error occurs)
-- Line #: 29 - 30, 32 - 33
+- Line #: 31 - 32, 34 - 35
 - Change: Added form fields where the minimum inventory and maximum inventory level can be set; also added a hidden \<p> tag that will display error message if entered minimum or maximum is a negative value (validated by @Min annotation)
 
 File: OutsourcedPartForm.html
 - Line #: 26
 - Change: Same as InhousePartForm.html: Added hidden \<p> tag that will display the assigned error message if the inventory that is submitted is not between / equal to minInv and / or maxInv (validated by the isInvValid method; stops form from being submitted if this error occurs)
-- Line #: 30 - 31, 33 - 34
+- Line #: 32 - 33, 35 - 36
 - Change: Same as InhousePartForm.html: Added form fields where the minimum inventory and maximum inventory level can be set; also added a hidden \<p> tag that will display error message if entered minimum or maximum is a negative value (validated by @Min annotation)
 
 File: application.properties
@@ -117,7 +117,7 @@ File: Part.java
 - Change: Added two more @AssertTrue validation methods: isLowInv and isHighInv. These methods check if the inventory is below the minimum or above the maximum, which returns false and displays an error message.
 
 File: InHousePartForm.html
-- Line #: 26 -27
+- Line #: 26 - 27
 - Change: Added hidden \<p> tags that will display the error message if the inventory is above the maximum or below the minimum.
 
 File: OutsourcedPartForm.html
@@ -137,7 +137,7 @@ File: lowpartserror.html
 
 File: PartTest.java
 - Line #: 160 - 176
-- Change: Added two unit tests, setMinimum and setMaximum. Tests the minInv and maxInv fields.
+- Change: Added two unit tests, setMinimum and setMaximum. Tests the minInv and maxInv fields with assertEquals() method.
 
 
 ### J.  Remove the class files for any unused validators in order to clean your code.
